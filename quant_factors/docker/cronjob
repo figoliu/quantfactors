@@ -1,0 +1,4 @@
+# 每天19:45执行数据更新
+45 19 * * * root python3 /app/quant_factors/data/updater.py >> /app/logs/cron.log 2>&1
+
+# 确保文件末尾有换行符

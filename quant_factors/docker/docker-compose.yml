@@ -1,0 +1,26 @@
+services:
+  qlib-factor-backtest:
+    build:
+      context: ../../
+      dockerfile: quant_factors/docker/Dockerfile
+      network: host
+    container_name: qlib-factor-research
+    ports:
+      - "8888:8888"
+    volumes:
+      - qlib_data:/root/.qlib/qlib_data
+      - ./notebooks:/app/notebooks
+    environment:
+      - GITHUB_REPO=https://github.com/chenditc/investment_data
+      - DATA_DIR=/root/.qlib/qlib_data/cn_data/qlib_bin
+      - FACTORS_DIR=/root/.qlib/qlib_data/cn_data/factors
+      - PYTHONPATH=/app
+      - HTTP_PROXY=
+      - HTTPS_PROXY=
+      - NO_PROXY=*
+    restart: unless-stopped
+    command: ["/app/entrypoint.sh"]
+
+volumes:
+  qlib_data:
+    driver: local

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Docker
+.dockerignore
+.docker/
+*.log
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# QLib Data
+~/.qlib/
+*.pickle
+
+# Test Coverage
+htmlcov/
+.coverage
+.coverage.*
+
+# Misc
+*.tmp
+*.temp
+.cache/

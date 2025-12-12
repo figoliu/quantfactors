@@ -1,0 +1,1 @@
+# quant_factors.data package initialization file

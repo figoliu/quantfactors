@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "quant-factors"
+version = "0.1.0"
+description = "Docker-based QLib factor backtesting environment"
+authors = ["Quant Research Team <quant@example.com>"]
+readme = "README.md"
+packages = [{include = "quant_factors"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+pyqlib = "^0.9.7"
+lightgbm = "^4.3.0"
+pandas = ">=2.0.0"
+numpy = ">=1.24.0"
+scipy = ">=1.9.0"
+jupyter = "^1.1.1"
+requests = "^2.31.0"
+pytest = "^7.4.0"
+
+[tool.poetry.scripts]
+quant-factors = "quant_factors.cli.main:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
